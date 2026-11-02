@@ -5,7 +5,7 @@ from models import User
 
 
 def page(role):
-    """Role ka page dikhao, warna login par bhejo."""
+
     if session.get("role") != role:
         return redirect("/")
     return send_from_directory(f"static/{role}", "index.html")
