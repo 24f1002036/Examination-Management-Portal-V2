@@ -5,7 +5,7 @@ from models import User
 
 
 def page(role):
-    """Role ka page dikhao, warna login par bhejo."""
+
     if session.get("role") != role:
         return redirect("/")
     return send_from_directory(f"static/{role}", "index.html")
@@ -13,7 +13,7 @@ def page(role):
 
 def create_app():
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = "change-this-secret"
+    app.config["SECRET_KEY"] = "secret"
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///emp.db"
     db.init_app(app)
 
