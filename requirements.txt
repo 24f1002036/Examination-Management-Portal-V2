@@ -1,4 +1,6 @@
-flask
-flask-sqlalchemy
+Flask
+Flask-SQLAlchemy
 redis
 celery
+gunicorn
+psycopg[binary]
