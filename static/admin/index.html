@@ -4,7 +4,8 @@
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
 <script src="/static/common.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<title>Admin</title></head><body>
+<link rel="stylesheet" href="/static/css/login.css">
+<title>Admin</title></head><body class="login-page">
 <div id="app" class="container py-3">
   <div class="d-flex justify-content-between"><h4>Admin Panel</h4>
     <button class="btn btn-sm btn-outline-danger" onclick="logout()">Logout</button></div>
@@ -103,21 +104,26 @@
   <!-- Students -->
   <div v-if="tab=='Students'">
     <input class="form-control mb-2" v-model="search" @input="load()" placeholder="Search students by name or email...">
-    <table class="table"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Department</th></tr>
-      <tr v-for="s in students"><td>{{s.name}}</td><td>{{s.email}}</td><td>{{s.phone}}</td><td>{{s.department}}</td></tr></table>
+    <table class="table"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Delete</th></tr>
+      <tr v-for="s in students"><td>{{s.name}}</td><td>{{s.email}}</td><td>{{s.phone}}</td><td>{{s.department}}</td>
+        <td><button class="btn btn-sm btn-danger ms-1" @click="del('students',s.id)">Delete</button></td>
+      </tr></table>
   </div>
 
   <!-- Slots -->
   <div v-if="tab=='Slots'" class="table-responsive">
-    <table class="table"><tr><th>ID</th><th>Exam</th><th>Examiner</th><th>Date</th><th>Start</th><th>End</th><th>Seats</th><th>Status</th><th>Change examiner</th></tr>
+    <table class="table"><tr>
+      <th>ID</th><th>Exam</th><th>Examiner</th><th>Date</th><th>Start</th><th>End</th><th>Seats</th><th>Status</th><th>Change examiner</th><th>Reshedule</th><th>Delete</th></tr>
       <tr v-for="s in slots"><td>{{s.id}}</td><td>{{s.exam}}</td><td>{{s.examiner}}</td>
       <td><input type="date" class="form-control form-control-sm" v-model="s.date"></td>
       <td><input type="time" class="form-control form-control-sm" v-model="s.start_time"></td>
       <td><input type="time" class="form-control form-control-sm" v-model="s.end_time"></td>
       <td>{{s.available}}/{{s.capacity}}</td><td>{{s.status}}</td>
       <td class="text-nowrap"><select class="form-select form-select-sm d-inline w-auto" @change="changeExaminer(s.id, $event.target.value)">
-        <option value="">Examiner...</option><option v-for="x in examiners" :value="x.id">{{x.name}}</option></select>
-        <button class="btn btn-sm btn-warning ms-1" @click="reschedule(s)">Reschedule</button></td></tr></table>
+        <option value="">Examiner...</option><option v-for="x in examiners" :value="x.id">{{x.name}}</option></select></td>
+        <td><button class="btn btn-sm btn-warning ms-1" @click="reschedule(s)">Reschedule</button></td>
+        <td><button class="btn btn-sm btn-danger ms-1" @click="del('slots',s.id)">Delete</button></td>
+      </tr></table>
   </div>
 
   <!-- Bookings -->

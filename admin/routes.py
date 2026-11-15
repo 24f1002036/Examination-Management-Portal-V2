@@ -174,6 +174,14 @@ def students():
     return jsonify([u.to_dict() for u in rows])
 
 
+@admin_bp.route("/students/<int:id>", methods=["DELETE"])
+def delete_students(id):
+    s = db.get_or_404(User, id)
+    db.session.delete(s)
+    db.session.commit()
+    return jsonify("Successfully Deleted")
+    
+
 # ---------- Slots & Bookings ----------
 @admin_bp.route("/slots")
 def slots():
@@ -204,6 +212,14 @@ def change_examiner(id):
     s.examiner_id = request.json["examiner_id"]
     db.session.commit()
     return jsonify(message="Examiner changed")
+
+
+@admin_bp.route("/slots/<int:id>", methods=["DELETE"])
+def delete_slot(id):
+    s = db.get_or_404(Slot,id)
+    db.session.delete(s)
+    db.session.commit()
+    return jsonify(message="Slot Deleted")
 
 
 @admin_bp.route("/bookings")

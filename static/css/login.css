@@ -1,0 +1,84 @@
+
+/* ===== EXISTING LOGIN BACKGROUND CSS ===== */
+
+body.login-page {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(12, 35, 75, 0.88),
+            rgba(37, 99, 235, 0.72)
+        ),
+        url("/static/images/login-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+
+/* ===== ADDITIONAL ADMIN PANEL STYLING ===== */
+
+/* Table Design */
+body.login-page .table {
+    border-radius: 15px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 5px 20px rgba(0, 40, 90, 0.15);
+}
+
+/* Table Header */
+body.login-page .table th {
+    background-color: #c9e5fa !important;
+    color: #173b5e;
+    padding: 14px;
+    font-weight: 600;
+}
+
+/* Table Body */
+body.login-page .table td {
+    background-color: #edf7ff;
+    color: #263f56;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Table Hover */
+body.login-page .table tbody tr:hover td {
+    background-color: #d8edff;
+}
+
+/* Table Borders */
+body.login-page .table th,
+body.login-page .table td {
+    border-color: #d5e8f7;
+}
+
+/* Input Fields */
+body.login-page .form-control,
+body.login-page .form-select {
+    border-radius: 10px;
+    border: 1px solid #b8d7ef;
+}
+
+/* Input Focus */
+body.login-page .form-control:focus,
+body.login-page .form-select:focus {
+    border-color: #64aee8;
+    box-shadow: 0 0 0 3px rgba(100, 174, 232, 0.2);
+}
+
+/* Buttons */
+body.login-page .btn {
+    border-radius: 8px;
+}
